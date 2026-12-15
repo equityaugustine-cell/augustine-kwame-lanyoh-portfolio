@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Augustine Kwame Lanyoh | Digital Marketer</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.383.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.24.7/babel.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<style>html{scroll-behavior:smooth}body{font-family:Inter,sans-serif;color:#10263B}h1,h2,h3{font-family:Poppins,sans-serif}section{scroll-margin-top:70px}
+.wrap{max-width:68rem;margin:auto;padding:5rem 1.25rem}.btn{display:inline-block;background:#278C83;color:#fff;padding:.75rem 1.25rem;border-radius:6px;font-weight:600}.line{border:2px solid #10263B;background:transparent;color:#10263B}
+.tag{background:#A5E0D5;border-radius:99px;padding:.2rem .7rem;font-size:.8rem}input,select,textarea{width:100%;border:1px solid #9aa8b5;border-radius:6px;padding:.7rem;background:#fff}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}</style></head><body><div id="root"></div>
+<script type="text/babel">
+const {useState,useEffect}=React, EMAIL="equityaugustine@gmail.com", NAME="Augustine Kwame Lanyoh";
+const I=({n})=><span key={n} ref={r=>{if(r&&!r.firstChild&&window.lucide)r.appendChild(lucide.createElement(lucide.icons[n]))}}/>;
+const go=id=>document.getElementById(id).scrollIntoView();
+const H=({children})=><h2 className="text-3xl md:text-4xl font-bold mb-8 max-w-2xl">{children}</h2>;
+const Tags=({t})=><div className="flex flex-wrap gap-2 my-3">{t.map(x=><span className="tag" key={x}>{x}</span>)}</div>;
+const nav=["Home","About","Portfolio","Services","Process","Contact"];
+const time=[["Digital Marketing Program, Generation Ghana","Sept–Dec 2026","SEO, content, email, social media, paid ads and analytics through training and projects."],
+["Fabrication Engineer, NARVICE Engineering, Tema","2022–2025","Technical builds, problem-solving, attention to detail, teamwork and client communication."],
+["Office Assistant, GTS Semitrailers Africa, Tema","May 2021 – Sept 2022","Stock operations, customer service and data management."],
+["Basic Python Programming, Mastercard Foundation / Baobab","May–June 2026",""],["Introduction to Emotional Intelligence, Baobab","July 2026",""]];
+const work=[
+{t:"UrbanStride Footwear",c:"SEO & Content",i:"Search",Industry:"Footwear",Objective:"Improve the search optimization, readability and structure of a fitness blog article.",Deliverables:"Keyword research, H1–H3 headings, meta title and description, readability improvements.",Skills:"SEO, content writing."},
+{t:"Made by Nature",c:"Email Marketing",i:"Mail",Industry:"Floral",Objective:"Develop an email campaign for locally sourced flower arrangements.",Deliverables:"Campaign plan, audience-focused copy, calls to action, email layout.",Skills:"Email marketing, copywriting."},
+{t:"Coca-Cola Zest",c:"Campaign Planning",i:"Target",Note:"Group coursework concept, not client work.",Industry:"Beverages",Objective:"Plan the launch of a limited 8-week lime and ginger, zero sugar drink.",Challenge:"Reach city-based 18–28 year olds, who may trust peers more than ads.",Strategy:"Owned, paid and earned channels; test three short videos, then back one.",Deliverables:"Audience profile, channel plan, launch phases, weekly checks.",Skills:"Audience research, content planning, paid social, KPI selection.","Learning outcomes":"Planning beyond launch day and using early data to improve."}];
+const services=[["Search","SEO & Website Optimization","Keyword research, on-page SEO and site structure.","People cannot find you on search.",["Keywords","On-page SEO","Metadata"]],
+["Share2","Social Media Marketing","Strategy, content planning and performance monitoring.","Posts get little engagement.",["Strategy","Planning","Engagement"]],
+["Mail","Email Marketing Campaigns","Campaign planning, copy and audience segments.","You lose touch with interested customers.",["Copy","Segments","CTAs"]],
+["PenTool","Content Creation & Strategy","Brand stories, blogs and repurposed content.","Your message is unclear or irregular.",["Storytelling","Blogs"]],
+["Target","Digital Marketing Strategy","SMART goals, customer journey and positioning.","Marketing lacks direction.",["SMART goals","Positioning"]],
+["BarChart3","Marketing Research & Performance Evaluation","KPIs, audience research and data-led improvements.","You cannot tell what is working.",["KPIs","Research"]]];
+function App(){
+const [menu,setMenu]=useState(false),[open,setOpen]=useState(null),[copied,setCopied]=useState("Copy Email");
+const [f,setF]=useState({name:"",email:"",company:"",service:"",budget:"",message:""});
+const set=k=>e=>setF({...f,[k]:e.target.value});
+useEffect(()=>{const k=e=>e.key==="Escape"&&setOpen(null);addEventListener("keydown",k);return()=>removeEventListener("keydown",k)},[]);
+const send=e=>{e.preventDefault();location.href=`mailto:${EMAIL}?subject=${encodeURIComponent("Enquiry: "+f.service)}&body=${encodeURIComponent(`Name: ${f.name}\nEmail: ${f.email}\nCompany: ${f.company}\nService: ${f.service}\nBudget: ${f.budget}\n\n${f.message}`)}`};
+const copy=()=>navigator.clipboard.writeText(EMAIL).then(()=>setCopied("Copied"),()=>setCopied(EMAIL));
+return <>
+<header className="sticky top-0 z-20 bg-white border-b"><nav className="max-w-6xl mx-auto px-5 py-3 flex items-center justify-between gap-4"><b>{NAME}</b>
+<button className="lg:hidden" aria-label="Menu" onClick={()=>setMenu(!menu)}><I n={menu?"X":"Menu"}/></button>
+<div className={(menu?"flex":"hidden")+" lg:flex absolute lg:static top-full inset-x-0 bg-white p-5 lg:p-0 flex-col lg:flex-row gap-5 lg:items-center text-sm"}>{nav.map(n=><a key={n} href={"#"+n} onClick={()=>setMenu(false)}>{n}</a>)}<a className="btn" href="#Contact" onClick={()=>setMenu(false)}>Let’s Work Together</a></div></nav></header>
+<section id="Home" className="wrap grid md:grid-cols-5 gap-12 items-center"><div className="md:col-span-3"><h1 className="text-4xl md:text-6xl font-bold leading-tight">Materializing Ideas Into Digital Experiences That Yield Results.</h1>
+<p className="mt-6 text-lg">I am a creative and strategic digital marketer enthusiastic about helping businesses build a strong online identity, connect with their audiences and grow through practical digital marketing.</p><Tags t={["SEO","Social Media Marketing","Email Marketing","Content Marketing"]}/>
+<div className="flex flex-wrap gap-3 mt-6"><a className="btn" href="#Portfolio">Explore My Work</a><a className="btn line" href="#Contact">Let’s Connect</a></div></div>
+<div className="md:col-span-2 aspect-[4/5] rounded-t-full bg-[#A5E0D5] border-8 border-[#10263B] overflow-hidden relative flex items-center justify-center text-6xl font-bold">AKL<img src="photo.jpg" alt={NAME} className="absolute inset-0 w-full h-full object-cover" onError={e=>e.target.remove()}/></div></section>
+<section id="About" className="bg-[#F3F6F8]"><div className="wrap grid md:grid-cols-2 gap-12"><div><H>Creativity, Analysis and a Passion for Growth.</H><p>I am passionate about entrepreneurship, innovation and continuous learning. My background in engineering, operations and customer service taught me to solve problems, check details and listen to people.</p><p className="my-4">I now bring those habits to digital marketing, using data to guide decisions.</p><a className="btn" href={`mailto:${EMAIL}?subject=CV%20request&body=${encodeURIComponent("Hello Augustine, please send me your CV.")}`}>Request CV</a></div>
+<ul className="border-l-2 border-[#278C83] pl-5 space-y-6">{time.map(([a,b,c])=><li key={a}><h3 className="font-bold">{a}</h3><p className="text-sm text-[#278C83] font-semibold">{b}</p><p className="text-sm">{c}</p></li>)}</ul></div></section>
+<section id="Portfolio" className="wrap"><H>Practical Coursework & Applied Marketing Projects</H><div className="grid md:grid-cols-3 gap-6">{work.map(p=><article key={p.t}><div className="h-40 rounded-lg bg-[#10263B] text-white flex items-center justify-center"><I n={p.i}/></div><h3 className="text-xl font-bold mt-4">{p.t}</h3><p className="mb-3">{p.c}</p><button className="btn line" onClick={()=>setOpen(p)}>View Case Study</button></article>)}</div></section>
+<section id="Services" className="bg-[#F3F6F8]"><div className="wrap"><H>How I Can Help Your Business Grow.</H><div className="grid md:grid-cols-3 gap-5">{services.map(([i,t,d,pr,tg])=><div key={t} className="bg-white rounded-lg p-6 flex flex-col"><I n={i}/><h3 className="font-bold mt-3">{t}</h3><p className="mt-2">{d}</p><p className="mt-2 text-sm"><b>Solves:</b> {pr}</p><Tags t={tg}/><button className="btn mt-auto" onClick={()=>{setF({...f,service:t});go("Contact")}}>Enquire</button></div>)}</div></div></section>
+<section id="Process" className="wrap"><H>How I work</H><ol className="grid md:grid-cols-4 gap-6">{[["Discover","Understand the business, audience and goals."],["Strategize","Plan around business objectives."],["Create","Produce content and run activities."],["Analyze & Improve","Review KPIs and recommend changes."]].map(([a,b],n)=><li key={a} className="border-t-4 border-[#278C83] pt-4"><h3 className="font-bold">0{n+1}. {a}</h3><p>{b}</p></li>)}</ol></section>
+<section id="Contact" className="bg-[#F3F6F8]"><div className="wrap grid md:grid-cols-2 gap-12"><div><H>Let’s Create Something Meaningful Together.</H><p>Have a project, opportunity or collaboration in mind? I would love to hear from you.</p><p className="mt-6 break-all"><a href={"mailto:"+EMAIL}>{EMAIL}</a></p><p className="my-3">Location: Ghana</p><button className="btn line" onClick={copy}>{copied}</button></div>
+<form className="space-y-3" onSubmit={send}>{[["name","Full Name","text",true],["email","Email Address","email",true],["company","Company / Organization","text"],["budget","Budget (optional)","text"]].map(([k,l,t,r])=><input key={k} aria-label={l} placeholder={l} type={t} required={r} value={f[k]} onChange={set(k)}/>)}
+<select aria-label="Service" required value={f.service} onChange={set("service")}><option value="">Service required</option>{services.map(s=><option key={s[1]}>{s[1]}</option>)}</select><textarea aria-label="Message" placeholder="Message" rows="5" required value={f.message} onChange={set("message")}/><button className="btn w-full">Open email to send</button></form></div></section>
+<footer className="bg-[#10263B] text-white p-8 text-center space-y-3"><b>{NAME}</b><p>Digital Marketer | SEO | Social Media & Email Marketing | Content Strategy</p><div className="flex flex-wrap justify-center gap-4 text-sm">{nav.map(n=><a key={n} href={"#"+n}>{n}</a>)}<a aria-label="Email" href={"mailto:"+EMAIL}><I n="Mail"/></a></div><p>Creative Ideas. Strategic Marketing. Meaningful Growth.</p><p className="text-sm">© 2026 {NAME}</p></footer>
+{open&&<div className="fixed inset-0 z-30 bg-black/60 p-4 flex items-center justify-center" onClick={()=>setOpen(null)}><div role="dialog" aria-modal="true" className="bg-white rounded-lg p-6 max-w-lg w-full max-h-full overflow-auto" onClick={e=>e.stopPropagation()}><h3 className="text-2xl font-bold">{open.t}</h3>{Object.entries({...open,"My role":"Member of the research team; took part in presenting the project."}).filter(([k])=>!["t","c","i"].includes(k)).map(([k,v])=><p key={k} className="mt-3"><b>{k}:</b> {v}</p>)}<button className="btn mt-5" onClick={()=>setOpen(null)}>Close</button></div></div>}
+</>}
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script></body></html>
